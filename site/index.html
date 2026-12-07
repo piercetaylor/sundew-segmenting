@@ -5,35 +5,67 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sundew species ID</title>
-<style>
-  :root { --bg: #fff; --fg: #1b1b1b; --muted: #666; --bar: #3a7d44; --line: #ddd; --warn-bg: #fff4d6; --warn-fg: #5a4300; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #151515; --fg: #eee; --muted: #aaa; --bar: #6fbf73; --line: #333; --warn-bg: #3a3014; --warn-fg: #f3dc9a; } }
-  body { background: var(--bg); color: var(--fg); font: 16px/1.45 system-ui, sans-serif; margin: 0 auto; max-width: 640px; padding: 16px; }
-  img#preview { max-width: 100%; max-height: 50vh; display: block; margin: 12px 0; }
-  .row { margin: 6px 0; }
-  .bar { height: 6px; background: var(--bar); border-radius: 3px; }
-  .muted, small { color: var(--muted); }
-  .caveat { font-size: 14px; color: var(--muted); }
-  .notsure { background: var(--warn-bg); color: var(--warn-fg); border-radius: 6px; padding: 8px 12px; margin: 12px 0; }
-  input { font: inherit; }
-  footer { margin-top: 32px; border-top: 1px solid var(--line); padding-top: 12px; font-size: 13px; color: var(--muted); }
-</style>
+<meta name="description" content="Identify a sundew (Drosera) from a photo. Runs on your device; the photo is never uploaded.">
+<meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151813" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<h1>Which sundew is this?</h1>
-<p>Choose a photo of a <i>Drosera</i> plant. It is identified in your browser, on your device; the photo is never uploaded, and the site has no analytics.</p>
-<p id="hint"></p>
-<p><input type="file" id="file" accept="image/*" disabled></p>
-<p id="status" class="muted">Loading model...</p>
-<img id="preview" alt="">
-<div id="results"></div>
+<div class="wrap">
+<header class="top">
+  <a class="mark" href="./">Sundew<span>.</span></a>
+  <nav><a href="notice.html">About &amp; limits</a></nav>
+</header>
+
+<main>
+<section class="intro" id="drop">
+  <div>
+    <h1>Which sundew is this?</h1>
+    <p class="lede">Photograph a <i>Drosera</i> plant and get a best guess among 110 species. It runs here on your device; the photo is never uploaded.</p>
+    <p id="hint"></p>
+    <div class="actions">
+      <input class="vh" type="file" id="camera" accept="image/*" capture="environment" disabled>
+      <label class="btn camera-only" for="camera">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>
+        Take a photo
+      </label>
+      <input class="vh" type="file" id="file" accept="image/*" disabled>
+      <label class="btn choose" for="file">Choose a photo</label>
+      <span class="drop-hint">or drop one here</span>
+    </div>
+    <p id="status">Loading the model&hellip;</p>
+  </div>
+  <figure class="lead-photo">
+    <img src="img/stenopetala.jpg" width="298" height="298" alt="Drosera stenopetala, leaves covered in red-tipped glandular hairs">
+    <figcaption><i>Drosera stenopetala</i> &middot; Carey_Knox_Southern_Scales, CC0</figcaption>
+  </figure>
+</section>
+
+<section class="result" id="result" hidden aria-live="polite">
+  <img id="preview" alt="Your photo">
+  <div id="results"></div>
+</section>
+
+<section class="species">
+  <h2>A few of the 110 species it knows</h2>
+  <p>Clear photos of one plant, leaves in focus, work best.</p>
+  <ul class="strip">
+    <li><img src="img/spatulata.jpg" width="298" height="298" alt="Drosera spatulata rosette"><i>Drosera spatulata</i><small>葉子, CC0</small></li>
+    <li><img src="img/floridana.jpg" width="298" height="298" alt="Drosera floridana with uncurling leaves"><i>Drosera floridana</i><small>JD Flores, CC0</small></li>
+    <li><img src="img/capensis.jpg" width="298" height="298" alt="Drosera capensis with long strap leaves"><i>Drosera capensis</i><small>Quentin Groom, CC0</small></li>
+    <li><img src="img/rotundifolia.jpg" width="298" height="298" alt="Drosera rotundifolia among moss"><i>Drosera rotundifolia</i><small>Sarah Zukoff, CC0</small></li>
+  </ul>
+</section>
+</main>
+
 <footer>
-  Model: sundew-species v1.0.0, used unmodified (<a href="https://github.com/piercetaylor/sundew-segmenting/blob/main/release/species-v1.0.0/README.md">model card</a>), weights licensed
+  <p>Model: sundew-species v1.0.0, used unmodified (<a href="https://github.com/piercetaylor/sundew-segmenting/blob/main/release/species-v1.0.0/README.md">model card</a>), weights licensed
   <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>, trained on photos by
   iNaturalist contributors (<a href="https://github.com/piercetaylor/sundew-segmenting/blob/main/release/species-v1.0.0/ATTRIBUTION.md">credits</a>). Code Apache-2.0
-  (<a href="https://github.com/piercetaylor/sundew-segmenting">source</a>, <a href="https://github.com/piercetaylor/sundew-segmenting/blob/main/site/THIRD_PARTY_NOTICES.md">third-party notices</a>).
-  <a href="notice.html">About this tool and its limits</a>.
+  (<a href="https://github.com/piercetaylor/sundew-segmenting">source</a>, <a href="https://github.com/piercetaylor/sundew-segmenting/blob/main/site/THIRD_PARTY_NOTICES.md">third-party notices</a>).</p>
+  <p>Photos on this page are CC0 from iNaturalist (<a href="https://github.com/piercetaylor/sundew-segmenting/blob/main/site/img/ATTRIBUTION.md">sources</a>). <a href="notice.html">About this tool and its limits</a>.</p>
 </footer>
+</div>
 <script type="module">
 import { decide, COPY } from './js/decision.js';
 import { createEngine } from './js/engine.js';
@@ -48,19 +80,24 @@ $('hint').textContent = COPY.uploadHint;
 // The model loads and runs in a worker (js/worker.js) so the page stays responsive; ?worker=0 runs it
 // in the page, as browsers without module workers or a 2D OffscreenCanvas do anyway.
 async function init() {
-  $('file').disabled = true;
-  $('status').textContent = 'Loading model...';
+  setInputs(false);
+  $('status').textContent = 'Loading the model…';
   const onProgress = (got, total) => { $('status').textContent = `Downloading model ${(got / 1e6).toFixed(1)}${total ? ' / ' + (total / 1e6).toFixed(1) : ''} MB`; };
   try {
     engine = await createEngine(onProgress, { worker: params.get('worker') !== '0' });
     const i = engine.info;
-    $('status').textContent = `Ready: sundew-species ${i.version}, onnxruntime-web ${i.ort}, ${i.backend}, ` +
-      `${i.threads} thread(s), ${engine.inWorker ? 'in a worker' : 'in the page'}, loaded in ${(i.loadMs / 1000).toFixed(1)} s${i.fromCache ? ' (cached)' : ''}.`;
-    $('file').disabled = false;
+    $('status').textContent = `Ready. The model is loaded on this device (${(i.loadMs / 1000).toFixed(1)} s${i.fromCache ? ', cached' : ''}).`;
+    $('status').title = `sundew-species ${i.version}, onnxruntime-web ${i.ort}, ${i.backend}, ` +
+      `${i.threads} thread(s), ${engine.inWorker ? 'in a worker' : 'in the page'}`;
+    setInputs(true);
   } catch (e) {
     console.error(e);
     $('status').textContent = `Could not load the model: ${e.message}`;
   }
+}
+
+function setInputs(on) {
+  for (const id of ['file', 'camera']) $(id).disabled = !on;
 }
 
 function add(tag, className, text) {
@@ -79,9 +116,9 @@ function showResults(r) {
     add('h2', '', COPY.answer);
     const best = add('p');
     best.id = 'best';
-    best.innerHTML = '<b><i></i></b> ';
+    best.innerHTML = '<b><i></i></b><span class="pct"></span>';
     best.querySelector('i').textContent = d.label;
-    best.append(d.top[0].pct);
+    best.querySelector('.pct').textContent = `${d.top[0].pct} likely`;
   } else {
     const box = add('div', 'notsure', d.state === 'section' ? COPY.section(d.section) : COPY.notSure);
     box.id = 'notsure';
@@ -89,7 +126,7 @@ function showResults(r) {
   add('h3', '', d.state === 'answer' ? COPY.otherMatches : COPY.possibleMatches);
   for (const t of d.state === 'answer' ? d.top.slice(1) : d.top) {
     const div = add('div', 'row');
-    div.innerHTML = `<i></i> <small></small><div class="bar"></div>`;
+    div.innerHTML = `<i></i><small></small><div class="track"><div class="bar"></div></div>`;
     div.querySelector('i').textContent = t.label;
     div.querySelector('small').textContent = t.pct;
     div.querySelector('.bar').style.width = `${Math.max(1, t.p * 100)}%`;
@@ -99,21 +136,22 @@ function showResults(r) {
   add('p', 'caveat').innerHTML = '<a href="notice.html">About this tool and its limits</a>';
 }
 
-$('file').addEventListener('change', async () => {
-  const f = $('file').files[0];
+async function identify(f) {
   if (!f || !engine) return;
   if (previewUrl) URL.revokeObjectURL(previewUrl);
   previewUrl = URL.createObjectURL(f);
   $('preview').src = previewUrl;
-  $('status').textContent = 'Identifying...';
+  $('result').hidden = false;
+  $('status').textContent = 'Identifying…';
   $('results').innerHTML = '';
   const mine = ++run;
   try {
     const r = await engine.classify(f);
     if (mine !== run) return;
-    $('status').textContent = `Done in ${(r.timings.preprocess_ms + r.timings.inference_ms).toFixed(0)} ms ` +
-      `(preprocess ${r.timings.preprocess_ms.toFixed(0)}, model ${r.timings.inference_ms.toFixed(0)}).`;
+    $('status').textContent = `Done in ${(r.timings.preprocess_ms + r.timings.inference_ms).toFixed(0)} ms.`;
+    $('status').title = `preprocess ${r.timings.preprocess_ms.toFixed(0)} ms, model ${r.timings.inference_ms.toFixed(0)} ms`;
     showResults(r);
+    if (matchMedia('(max-width: 759px)').matches) $('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
   } catch (e) {
     console.error(e);
     if (mine !== run) return;
@@ -123,6 +161,22 @@ $('file').addEventListener('change', async () => {
       ? 'This browser could not read that photo. Please use a JPEG (on iPhone, HEIC photos may not open: export or share the photo as JPEG).'
       : `Failed: ${e.message}`;
   }
+}
+
+// "Take a photo" (capture="environment") opens the rear camera on phones; "Choose a photo" opens the library.
+for (const id of ['file', 'camera']) {
+  $(id).addEventListener('change', () => identify($(id).files[0]));
+}
+
+// Drag and drop onto the intro, for desktops.
+const drop = $('drop');
+drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('over'); });
+drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+drop.addEventListener('drop', (e) => {
+  e.preventDefault();
+  drop.classList.remove('over');
+  const f = [...(e.dataTransfer?.files || [])].find((x) => x.type.startsWith('image/'));
+  identify(f);
 });
 
 init();
