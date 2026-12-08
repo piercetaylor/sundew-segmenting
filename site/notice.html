@@ -4,19 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About the sundew identifier</title>
-<style>
-  :root { --bg: #fff; --fg: #1b1b1b; --muted: #666; --line: #ddd; --note: #fff7e0; --note-line: #e8c96a; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #151515; --fg: #eee; --muted: #aaa; --line: #333; --note: #2a2410; --note-line: #7a6420; } }
-  body { background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, sans-serif; margin: 0 auto; max-width: 640px; padding: 16px; }
-  a { color: inherit; }
-  h2 { font-size: 1.15em; margin-top: 1.6em; }
-  .note { background: var(--note); border: 1px solid var(--note-line); border-radius: 6px; padding: 10px 14px; }
-  .muted, small { color: var(--muted); }
-  footer { margin-top: 32px; border-top: 1px solid var(--line); padding-top: 12px; font-size: 13px; color: var(--muted); }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<p><a href="./">&larr; Back to the identifier</a></p>
+<div class="wrap">
+<header class="top">
+  <a class="mark" href="./">Sundew<span>.</span></a>
+  <nav><a href="./">&larr; Identifier</a></nav>
+</header>
+<main class="prose">
 <h1>About the sundew identifier</h1>
 
 <div class="note" id="disclaimer">
@@ -74,8 +70,10 @@ for how it was trained and tested.</p>
     Third-party software is listed in <a href="https://github.com/piercetaylor/sundew-segmenting/blob/main/site/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>.</li>
 </ul>
 
+</main>
 <footer>
   sundew-species v1.0.0 &middot; weights CC BY-NC 4.0 &middot; code Apache-2.0
 </footer>
+</div>
 </body>
 </html>
